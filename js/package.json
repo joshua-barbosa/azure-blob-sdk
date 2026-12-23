@@ -1,6 +1,6 @@
 {
   "name": "@joshualevy029/azure-blob-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SDK Node/TypeScript para o Azure Blob Storage, sem dependências: API fluente, CLI, múltiplas conexões (SAS URL, connection string ou conta+chave) e integrações com NestJS e FlyDrive (AdonisJS Drive).",
   "keywords": [
     "azure",

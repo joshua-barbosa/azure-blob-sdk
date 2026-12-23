@@ -9,6 +9,15 @@ estiver em `0.x`, mudanças incompatíveis podem acontecer entre versões menore
 
 ## [Não lançado]
 
+## [0.1.1] — 2026-12-23
+
+Nenhuma mudança no código: a API e o comportamento são os da 0.1.0.
+
+### Alterado
+
+- O pacote passa a ser publicado pelo GitHub Actions, com atestado de procedência
+  (*provenance*): a página do npm mostra o commit e o workflow que geraram a versão.
+
 ## [0.1.0] — 2026-12-23
 
 Primeira versão publicada. Porte do SDK PHP para Node.js/TypeScript, com a mesma API.
@@ -47,5 +56,6 @@ versão reúne aquele conteúdo e tudo o que foi acrescentado e corrigido desde 
   `spr=https` quando o endpoint da conta é https: o link deixa de valer em http. Em endpoint
   http (Azurite) nada muda.
 
-[Não lançado]: https://github.com/joshua-barbosa/azure-blob-sdk/compare/js-v0.1.0...HEAD
+[Não lançado]: https://github.com/joshua-barbosa/azure-blob-sdk/compare/js-v0.1.1...HEAD
+[0.1.1]: https://github.com/joshua-barbosa/azure-blob-sdk/compare/js-v0.1.0...js-v0.1.1
 [0.1.0]: https://github.com/joshua-barbosa/azure-blob-sdk/releases/tag/js-v0.1.0
