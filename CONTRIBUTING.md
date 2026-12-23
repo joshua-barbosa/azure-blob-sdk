@@ -111,13 +111,12 @@ git push origin js-vX.Y.Z
 ### Cadastro no npm
 
 O workflow se autentica por [trusted publishing](https://docs.npmjs.com/trusted-publishers),
-sem token no repositório. Isso exige um cadastro único, em npmjs.com → pacote → Settings →
-Trusted publishing: GitHub Actions, `joshua-barbosa/azure-blob-sdk`, workflow
+sem token no repositório. O cadastro já existe e está validado, em npmjs.com → pacote →
+Settings → Trusted publishing: GitHub Actions, `joshua-barbosa/azure-blob-sdk`, workflow
 `publish-npm.yml`, com `npm publish` permitido.
 
-> **Só crie o cadastro com a próxima versão pronta para sair.** Ele expira se não publicar
-> nada em 2 dias; se isso acontecer, apague e crie outro. A 0.1.0 saiu à mão porque o npm só
-> aceita o cadastro de um pacote que já existe.
+> Se for preciso refazê-lo (por exemplo, ao renomear o workflow ou o repositório), faça isso
+> com uma versão pronta para sair: um cadastro novo expira se não publicar nada em 2 dias.
 
 ## Segurança
 
