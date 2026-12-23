@@ -3,11 +3,11 @@
 [![npm](https://img.shields.io/npm/v/@joshualevy029/azure-blob-sdk.svg)](https://www.npmjs.com/package/@joshualevy029/azure-blob-sdk)
 [![Tests](https://github.com/joshua-barbosa/azure-blob-sdk/actions/workflows/node.yml/badge.svg)](https://github.com/joshua-barbosa/azure-blob-sdk/actions/workflows/node.yml)
 [![Node](https://img.shields.io/node/v/@joshualevy029/azure-blob-sdk.svg)](https://www.npmjs.com/package/@joshualevy029/azure-blob-sdk)
-[![License](https://img.shields.io/npm/l/@joshualevy029/azure-blob-sdk.svg)](LICENSE)
+[![License](https://img.shields.io/npm/l/@joshualevy029/azure-blob-sdk.svg)](https://github.com/joshua-barbosa/azure-blob-sdk/blob/main/js/LICENSE)
 [![Buy Me A Coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-%E2%98%95-FFDD00)](https://www.buymeacoffee.com/joshuabarbosa)
 
 SDK Node/TypeScript para o [Azure Blob Storage](https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api).
-É a versão JavaScript do [SDK PHP/Laravel](../README.md) deste mesmo repositório: mesma API, mesmas
+É a versão JavaScript do [SDK PHP/Laravel](https://github.com/joshua-barbosa/azure-blob-sdk/blob/main/README.md) deste mesmo repositório: mesma API, mesmas
 variáveis de ambiente, mesmo formato de JSON.
 
 **Zero dependências de runtime.** A REST API do Azure é implementada direto sobre o `fetch` nativo,

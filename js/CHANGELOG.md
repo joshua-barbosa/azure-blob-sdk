@@ -9,23 +9,12 @@ estiver em `0.x`, mudanças incompatíveis podem acontecer entre versões menore
 
 ## [Não lançado]
 
-### Adicionado
+## [0.1.0] — 2026-12-23
 
-- Toda requisição leva um `x-ms-client-request-id` (UUID). Em caso de erro, ele e o
-  `x-ms-request-id` da resposta ficam no contexto (`requestId`, `clientRequestId`) e no log.
+Primeira versão publicada. Porte do SDK PHP para Node.js/TypeScript, com a mesma API.
 
-- Documentação de referência em `js/docs/`: API, autenticação, CLI e integrações (NestJS e
-  FlyDrive).
-
-### Alterado
-
-- O SAS gerado por `temporaryUrl()`, `temporaryContainerUrl()` e pela cópia agora sai com
-  `spr=https` quando o endpoint da conta é https: o link deixa de valer em http. Em endpoint
-  http (Azurite) nada muda.
-
-## [0.1.0] — 2026-09-28
-
-Primeira versão. Porte do SDK PHP para Node.js/TypeScript, com a mesma API.
+O pacote estava pronto desde setembro de 2026, mas nunca chegou a ir para o npm: esta
+versão reúne aquele conteúdo e tudo o que foi acrescentado e corrigido desde então.
 
 ### Adicionado
 
@@ -47,6 +36,16 @@ Primeira versão. Porte do SDK PHP para Node.js/TypeScript, com a mesma API.
   e `sas`, equivalentes aos comandos `azure:*` do Artisan.
 - Módulo NestJS (`/nestjs`) e driver FlyDrive / AdonisJS Drive (`/flydrive`).
 - Saída em ESM e CommonJS, com tipos.
+- Toda requisição leva um `x-ms-client-request-id` (UUID). Em caso de erro, ele e o
+  `x-ms-request-id` da resposta ficam no contexto (`requestId`, `clientRequestId`) e no log.
+- Documentação de referência em `js/docs/`: API, autenticação, CLI e integrações (NestJS e
+  FlyDrive).
+
+### Corrigido antes da publicação
+
+- O SAS gerado por `temporaryUrl()`, `temporaryContainerUrl()` e pela cópia agora sai com
+  `spr=https` quando o endpoint da conta é https: o link deixa de valer em http. Em endpoint
+  http (Azurite) nada muda.
 
 [Não lançado]: https://github.com/joshua-barbosa/azure-blob-sdk/compare/js-v0.1.0...HEAD
 [0.1.0]: https://github.com/joshua-barbosa/azure-blob-sdk/releases/tag/js-v0.1.0

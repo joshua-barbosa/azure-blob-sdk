@@ -79,7 +79,7 @@
     }
   },
   "bin": {
-    "azure-blob": "./dist/cli.js"
+    "azure-blob": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -87,6 +87,9 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
