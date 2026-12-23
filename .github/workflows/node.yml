@@ -10,6 +10,8 @@ on:
     paths:
       - 'js/**'
       - '.github/workflows/node.yml'
+  # Chamado pelo publish-npm.yml antes de publicar.
+  workflow_call:
 
 defaults:
   run:

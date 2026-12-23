@@ -87,6 +87,38 @@ vendor/bin/phpunit --coverage-text --coverage-filter src
 - Comentário explica **por quê**, não o quê. Se o código precisa de comentário
   para dizer o que faz, geralmente ele é que precisa mudar.
 
+## Publicar uma versão
+
+Os dois pacotes têm versão, changelog e tag próprios:
+
+| Pacote | Tag | Quem publica |
+|---|---|---|
+| PHP (raiz) | `vX.Y.Z` | O Packagist, sozinho, ao receber a tag |
+| Node (`js/`) | `js-vX.Y.Z` | O workflow `publish-npm.yml`, depois da matriz do Node |
+
+O Composer ignora as tags `js-v*`, então as duas numerações não se misturam.
+
+1. No changelog do pacote, passe o que está em "Não lançado" para a versão nova, com a data.
+2. Só no Node: `npm version X.Y.Z --no-git-tag-version` dentro de `js/`. O workflow recusa
+   uma tag diferente da versão do `package.json` ou de um commit fora da `main`.
+3. Com o commit na `main`, envie a tag:
+
+```bash
+git tag -a js-vX.Y.Z -m "js X.Y.Z"
+git push origin js-vX.Y.Z
+```
+
+### Cadastro no npm
+
+O workflow se autentica por [trusted publishing](https://docs.npmjs.com/trusted-publishers),
+sem token no repositório. Isso exige um cadastro único, em npmjs.com → pacote → Settings →
+Trusted publishing: GitHub Actions, `joshua-barbosa/azure-blob-sdk`, workflow
+`publish-npm.yml`, com `npm publish` permitido.
+
+> **Só crie o cadastro com a próxima versão pronta para sair.** Ele expira se não publicar
+> nada em 2 dias; se isso acontecer, apague e crie outro. A 0.1.0 saiu à mão porque o npm só
+> aceita o cadastro de um pacote que já existe.
+
 ## Segurança
 
 Vulnerabilidades não vão em issue pública — ver [SECURITY.md](SECURITY.md).

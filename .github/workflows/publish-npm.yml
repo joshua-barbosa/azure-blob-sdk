@@ -1,0 +1,83 @@
+name: publish-npm
+
+# O equivalente, no npm, ao que o Packagist já faz sozinho com as tags `v*`:
+# enviar a tag `js-vX.Y.Z` publica o pacote de js/.
+#
+# A autenticação é por trusted publishing (OIDC), sem token no repositório. O
+# nome deste arquivo faz parte do cadastro no npmjs.com: renomeá-lo faz o npm
+# recusar a publicação.
+on:
+  push:
+    tags: ['js-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/node.yml
+
+  pack:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: js
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # traz a origin/main, usada na conferência abaixo
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      # O npm não deixa republicar um número de versão, então um engano na tag
+      # precisa parar aqui.
+      - name: Conferir a tag
+        run: |
+          expected="js-v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::A tag é $GITHUB_REF_NAME, mas a versão do js/package.json pede $expected"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::O commit da tag $GITHUB_REF_NAME não está na main"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/joshualevy029-azure-blob-sdk-*.tgz
+          if-no-files-found: error
+
+  # Separado do `pack` para que a credencial de publicação só exista num job que
+  # não executa código de dependências.
+  publish:
+    needs: [test, pack]
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - run: npm publish ./joshualevy029-azure-blob-sdk-*.tgz
